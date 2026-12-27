@@ -55,3 +55,27 @@ This document records actual issues encountered during local setup, testing, and
   ```
 - **Cause**: Flask 3.1.2 deprecates accessing `flask.__version__` directly in favor of `importlib.metadata.version("flask")`.
 - **Impact**: Informational warning only during our one-line version check; `app.py` does not access `flask.__version__`.
+
+---
+
+## 5. Heroku App Name Taken (`wine-quality-predictor`)
+
+- **Observed Error**:
+  ```text
+  Error: Name wine-quality-predictor is already taken
+  ```
+- **Cause**: Heroku app names are globally unique across all Heroku accounts.
+- **Corrective Action**: Created `wine-quality-predictor-rl` with `--stack container` (`https://wine-quality-predictor-rl-26783e98c337.herokuapp.com/`).
+
+---
+
+## 6. Slow Local `linux/amd64` Cross-Arch Build & Apple Git `2.39.3` Rejected by Heroku
+
+- **Observed Errors**:
+  1. Building `--platform linux/amd64` locally on Apple Silicon over a ~69 kB/s connection was slow due to QEMU emulation and downloading ~80 MB of `x86_64` wheels locally.
+  2. Pushing via macOS system Git failed with:
+     ```text
+     remote: ! Heroku does not support Git client version git/2.39.3 (Apple Git-146).
+     ```
+- **Cause**: Heroku blocks Apple Git `2.39.3` due to a known protocol bug; meanwhile, `heroku.yml` + `stack: container` lets Heroku build the `Dockerfile` natively on `linux/amd64` cloud builders.
+- **Corrective Action**: Used the modern `git 2.56.1` binary bundled with GitHub Desktop (`GIT_EXEC_PATH="/Applications/GitHub Desktop.app/Contents/Resources/app/git/libexec/git-core"`) to push `main` to `heroku`. Heroku's Container Stack built `Dockerfile` natively for `linux/amd64`, pushed to `registry.heroku.com/wine-quality-predictor-rl/web`, released `v3`, and scaled `web=1:basic` cleanly in `1m 45s`.

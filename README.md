@@ -6,7 +6,8 @@ A production-ready **Flask** web application that serves a trained **Scikit-lear
 
 - **GitHub Repository**: https://github.com/rolandlino12/wine-quality-problem1
 - **Executed Jupyter Notebook**: https://github.com/rolandlino12/wine-quality-problem1/blob/main/Wine_Quality_Problem_1.ipynb
-- **Heroku Deployment**: Pending hosting plan approval (container stack configured via `Dockerfile` and `heroku.yml`)
+- **Live Heroku Application**: https://wine-quality-predictor-rl-26783e98c337.herokuapp.com/
+- **Live Heroku Health Endpoint**: https://wine-quality-predictor-rl-26783e98c337.herokuapp.com/health
 
 ---
 
@@ -216,36 +217,40 @@ If `python:3.13.18-slim` is unavailable on another registry mirror, update line 
 
 ---
 
-## Heroku Container Deployment Instructions
+## Heroku Container Deployment (Verified in Production)
 
-This project uses **Heroku's Container Stack** (via `Dockerfile` and `heroku.yml`), not the standard Python buildpack.
+This project is deployed on **Heroku's Container Stack** (`stack: container`, using `Dockerfile` + `heroku.yml`, **not** the standard Python buildpack):
 
-### Option A: Heroku CLI Container Registry
+- **App Name**: `wine-quality-predictor-rl`
+- **Live URL**: https://wine-quality-predictor-rl-26783e98c337.herokuapp.com/
+- **Health URL**: https://wine-quality-predictor-rl-26783e98c337.herokuapp.com/health
+- **Hosting Plan**: `Basic` dyno (`web.1: up`, prorated ~\$0.01/hr, max \$7/month)
+- **Container Architecture**: Built natively as `linux/amd64` (`x86_64`) on Heroku Container Stack from `python:3.13.18-slim`, binding Gunicorn `23.0.0` dynamically to Heroku's `$PORT`
+- **Verified Production Results**:
+  - `GET /` → `HTTP 200`
+  - `GET /health` → `HTTP 200` (`{"expected_features":11,"model_loaded":true,"model_type":"LinearRegression","status":"healthy"}`)
+  - `POST /predict` (example wine) → `HTTP 200`, **`5.05 / 10`** (`Average Quality`), raw prediction `5.0483449478604285` (exact match to local Docker and `model.pkl`)
+  - Missing / non-numeric / non-finite inputs → `HTTP 400`
+- **Logs & Screenshots**: [documentation/heroku_deployment_log.txt](documentation/heroku_deployment_log.txt), [documentation/production_test_log.txt](documentation/production_test_log.txt), and `documentation/screenshots/04_heroku_homepage.png`, `05_heroku_prediction.png`, `06_heroku_health.png`.
+
+### Reproducible Deployment Commands
 
 ```bash
-# 1. Authenticate with Heroku and the Container Registry
+# Authenticate with Heroku and Container Registry
 heroku login
 heroku container:login
 
-# 2. Create a Heroku app and set its stack to container
-heroku create <your-unique-heroku-app-name>
-heroku stack:set container -a <your-unique-heroku-app-name>
+# Create container-stack app
+heroku create wine-quality-predictor-rl --stack container
 
-# 3. Build, push, and release the web container
-heroku container:push web -a <your-unique-heroku-app-name>
-heroku container:release web -a <your-unique-heroku-app-name>
-
-# 4. Verify live endpoints
-heroku open -a <your-unique-heroku-app-name>
-curl https://<your-unique-heroku-app-name>.herokuapp.com/health
-```
-
-### Option B: Git Push with `heroku.yml`
-
-```bash
-heroku create <your-unique-heroku-app-name>
-heroku stack:set container -a <your-unique-heroku-app-name>
+# Deploy Dockerfile natively for linux/amd64 via heroku.yml
 git push heroku main
+
+# Scale web container on Basic dyno
+heroku ps:scale web=1:basic -a wine-quality-predictor-rl
+
+# Verify live health endpoint
+curl https://wine-quality-predictor-rl-26783e98c337.herokuapp.com/health
 ```
 
 ---

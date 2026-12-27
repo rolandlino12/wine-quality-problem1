@@ -1,0 +1,72 @@
+========================================================================
+WINE QUALITY PREDICTOR — HEROKU PRODUCTION VERIFICATION LOG
+Date: 2026-12-27
+App Name: wine-quality-predictor-rl
+Live URL: https://wine-quality-predictor-rl-26783e98c337.herokuapp.com/
+Health URL: https://wine-quality-predictor-rl-26783e98c337.herokuapp.com/health
+Stack: container (Dockerfile + heroku.yml, native linux/amd64 build)
+Hosting Plan: Basic dyno (web.1: up, prorated ~$0.01/hr, max $7/month)
+========================================================================
+
+1. HEROKU DYNO & RUNTIME STATUS
+------------------------------------------------------------------------
+Command: heroku ps -a wine-quality-predictor-rl
+Output:
+  === web (Basic): sh -c gunicorn\ --bind\ 0.0.0.0:\$\{PORT:-8000\}\ --workers\ 2\ --threads\ 2\ --timeout\ 120\ app:app (1)
+  web.1: up 2026/12/27 14:58:08 -0800
+
+Gunicorn startup logs (heroku logs -n 30 -a wine-quality-predictor-rl):
+  2026-12-27T22:58:06.363445+00:00 heroku[web.1]: Starting process with command `sh -c gunicorn\ --bind\ 0.0.0.0:\$\{PORT:-8000\}\ --workers\ 2\ --threads\ 2\ --timeout\ 120\ app:app`
+  2026-12-27T22:58:07.462547+00:00 app[web.1]: [2026-12-27 22:58:07 +0000] [4] [INFO] Starting gunicorn 23.0.0
+  2026-12-27T22:58:07.462776+00:00 app[web.1]: [2026-12-27 22:58:07 +0000] [4] [INFO] Listening at: http://0.0.0.0:40055 (4)
+  2026-12-27T22:58:07.462822+00:00 app[web.1]: [2026-12-27 22:58:07 +0000] [4] [INFO] Using worker: gthread
+  2026-12-27T22:58:07.464777+00:00 app[web.1]: [2026-12-27 22:58:07 +0000] [5] [INFO] Booting worker with pid: 5
+  2026-12-27T22:58:07.492896+00:00 app[web.1]: [2026-12-27 22:58:07 +0000] [13] [INFO] Booting worker with pid: 13
+  2026-12-27T22:58:08.025401+00:00 heroku[web.1]: State changed from starting to up
+
+Verified: Gunicorn bound cleanly to Heroku's dynamically assigned PORT (40055) with 0 runtime errors.
+
+2. LIVE PRODUCTION HTTP ENDPOINT TESTS
+------------------------------------------------------------------------
+[Test 1] GET https://wine-quality-predictor-rl-26783e98c337.herokuapp.com/
+  Result: HTTP 200 (service=19ms)
+
+[Test 2] GET https://wine-quality-predictor-rl-26783e98c337.herokuapp.com/health
+  Result: HTTP 200 (service=1ms)
+  Body:   {"expected_features":11,"model_loaded":true,"model_type":"LinearRegression","status":"healthy"}
+
+[Test 3] POST /predict (JSON — Example Wine from Notebook)
+  Result: HTTP 200 (service=3ms)
+  Body:   {"features":{"alcohol":9.4,"chlorides":0.076,"citric acid":0.0,"density":0.9978,"fixed acidity":7.4,"free sulfur dioxide":11.0,"pH":3.51,"residual sugar":1.9,"sulphates":0.56,"total sulfur dioxide":34.0,"volatile acidity":0.7},"formatted_prediction":"5.05","predicted_quality":5.05,"quality_label":"Average Quality","raw_prediction":5.0483449478604285,"status":"success","was_constrained":false}
+
+[Test 4] POST /predict (HTML Form — Example Wine)
+  Result: HTTP 200 (service=12ms)
+  Rendered score-value:   5.05
+  Rendered quality-badge: Average Quality
+
+[Test 5] POST /predict (Missing 'alcohol')
+  Result: HTTP 400 (service=1ms)
+  Body:   {"errors":["Alcohol is required."],"field_errors":{"alcohol":"Alcohol is required."},"status":"error"}
+
+[Test 6] POST /predict (Invalid 'pH': "abc" & Non-finite 'density': "nan")
+  Result: HTTP 400 (service=1ms)
+  Body:   {"errors":["Density must be a finite number (NaN and Infinity are not allowed).","pH must be a valid numerical value (received 'abc')."],"field_errors":{"density":"Density must be a finite number (NaN and Infinity are not allowed).","pH":"pH must be a valid numerical value (received 'abc')."},"status":"error"}
+
+3. PRODUCTION vs. LOCAL DOCKER vs. ORIGINAL MODEL PARITY
+------------------------------------------------------------------------
+Original model.pkl direct inference: 5.048345 (5.05 / 10)
+Local Docker container prediction:   5.0483449478604285 (5.05 / 10)
+Live Heroku production prediction:   5.0483449478604285 (5.05 / 10)
+Parity Status: EXACT MATCH
+
+4. LIVE BROWSER VERIFICATION & SCREENSHOTS
+------------------------------------------------------------------------
+Verified in browser at https://wine-quality-predictor-rl-26783e98c337.herokuapp.com:
+  - Homepage loaded ("Wine Quality Predictor" / "Machine Learning with Linear Regression")
+    -> Saved: documentation/screenshots/04_heroku_homepage.png
+  - Clicked "Load Example Wine" + "Predict Wine Quality"
+    -> Rendered: 5.05 / 10, Average Quality
+    -> Saved: documentation/screenshots/05_heroku_prediction.png
+  - Opened /health
+    -> Rendered JSON: {"expected_features":11,"model_loaded":true,"model_type":"LinearRegression","status":"healthy"}
+    -> Saved: documentation/screenshots/06_heroku_health.png

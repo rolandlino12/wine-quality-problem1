@@ -2,6 +2,12 @@
 
 A production-ready **Flask** web application that serves a trained **Scikit-learn Linear Regression** model to predict red wine quality on a `0–10` scale from 11 physicochemical features, containerized with **Docker** and configured for **Heroku Container Stack** deployment.
 
+## Project Links
+
+- **GitHub Repository**: https://github.com/rolandlino12/wine-quality-problem1
+- **Executed Jupyter Notebook**: https://github.com/rolandlino12/wine-quality-problem1/blob/main/Wine_Quality_Problem_1.ipynb
+- **Heroku Deployment**: Pending hosting plan approval (container stack configured via `Dockerfile` and `heroku.yml`)
+
 ---
 
 ## Project Overview

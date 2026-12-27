@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wine Quality Predictor | Machine Learning with Linear Regression</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="hero">
+        <div class="container hero-content">
+            <span class="hero-badge">Red Wine Physicochemical Analysis</span>
+            <h1>Wine Quality Predictor</h1>
+            <p class="subtitle">Machine Learning with Linear Regression</p>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+        <section class="card form-card" aria-labelledby="form-heading">
+            <div class="card-header">
+                <div>
+                    <h2 id="form-heading">Wine Physicochemical Properties</h2>
+                    <p class="card-description">
+                        Enter all 11 physicochemical measurements below to predict red wine quality on a 0–10 scale.
+                    </p>
+                </div>
+                <button type="button" id="fill-example-btn" class="btn btn-outline">
+                    Load Example Wine
+                </button>
+            </div>
+
+            {% if errors %}
+            <div class="alert alert-error" role="alert" id="validation-errors">
+                <h3>Please correct the following input issues:</h3>
+                <ul>
+                    {% for error in errors %}
+                    <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <form action="{{ url_for('predict') }}" method="POST" id="wine-form" novalidate>
+                <div class="fields-grid">
+                    {% for spec in feature_specs %}
+                    {% set has_error = spec.name in field_errors %}
+                    <div class="form-group {% if has_error %}has-error{% endif %}">
+                        <label for="{{ spec.field_id }}">
+                            <span class="label-text">{{ spec.label }}</span>
+                            <span class="label-unit">{{ spec.unit }}</span>
+                        </label>
+                        <input
+                            type="number"
+                            step="any"
+                            id="{{ spec.field_id }}"
+                            name="{{ spec.name }}"
+                            value="{{ form_values.get(spec.name, '') }}"
+                            placeholder="{{ spec.placeholder }}"
+                            data-example="{{ spec.example }}"
+                            required
+                            aria-describedby="{{ spec.field_id }}-hint"
+                            {% if has_error %}aria-invalid="true"{% endif %}
+                        >
+                        <small id="{{ spec.field_id }}-hint" class="field-hint">
+                            {% if has_error %}
+                                <span class="field-error-text">{{ field_errors[spec.name] }}</span>
+                            {% else %}
+                                {{ spec.hint }}
+                            {% endif %}
+                        </small>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="predict-btn">
+                        Predict Wine Quality
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="reset-btn">
+                        Reset
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <aside class="side-column">
+            <section class="card result-card" aria-labelledby="result-heading">
+                <h2 id="result-heading">Prediction Result</h2>
+
+                {% if prediction_result %}
+                <div class="result-display" id="prediction-result" data-raw-prediction="{{ prediction_result.raw_prediction }}">
+                    <div class="score-circle">
+                        <span class="score-value">{{ prediction_result.formatted_prediction }}</span>
+                        <span class="score-scale">/ 10</span>
+                    </div>
+                    <p class="quality-badge">{{ prediction_result.quality_label }}</p>
+
+                    <div class="score-meter" aria-label="Predicted quality score meter">
+                        <div class="score-meter-fill" style="width: {{ prediction_result.percentage }}%;"></div>
+                    </div>
+                    <div class="score-meter-labels">
+                        <span>0</span>
+                        <span>5</span>
+                        <span>10</span>
+                    </div>
+
+                    {% if prediction_result.was_constrained %}
+                    <p class="raw-note">
+                        Constrained to the 0–10 quality scale (raw model output: {{ prediction_result.formatted_raw_prediction }}).
+                    </p>
+                    {% else %}
+                    <p class="raw-note">
+                        Predicted directly from the trained Linear Regression model.
+                    </p>
+                    {% endif %}
+                </div>
+                {% else %}
+                <div class="result-placeholder" id="prediction-placeholder">
+                    <div class="wine-icon" aria-hidden="true">&#127863;</div>
+                    <p>
+                        Submit wine measurements or click <strong>Load Example Wine</strong> to generate a live quality prediction.
+                    </p>
+                </div>
+                {% endif %}
+            </section>
+
+            <section class="card info-card" aria-labelledby="about-heading">
+                <h2 id="about-heading">About the Model</h2>
+                <p>
+                    This predictor uses a trained <strong>Scikit-learn Linear Regression</strong> model fitted on the
+                    UCI Red Wine Quality dataset (<em>Vinho Verde</em>, 1,599 samples, 80/20 train-test split).
+                </p>
+                <p>
+                    It combines 11 physicochemical attributes&mdash;including acidity, sugar, chlorides, sulfur dioxide,
+                    density, pH, sulphates, and alcohol&mdash;to estimate sensory wine quality on a 0 to 10 scale.
+                </p>
+            </section>
+        </aside>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                Built with <strong>Flask</strong>, <strong>Scikit-learn</strong>, <strong>Docker</strong>, and <strong>Heroku</strong>
+                &middot; Wine Quality Prediction Project
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const form = document.getElementById("wine-form");
+            const fillBtn = document.getElementById("fill-example-btn");
+            const resetBtn = document.getElementById("reset-btn");
+
+            const exampleValues = {
+                fixed_acidity: "7.4",
+                volatile_acidity: "0.70",
+                citric_acid: "0.00",
+                residual_sugar: "1.9",
+                chlorides: "0.076",
+                free_sulfur_dioxide: "11",
+                total_sulfur_dioxide: "34",
+                density: "0.9978",
+                ph: "3.51",
+                sulphates: "0.56",
+                alcohol: "9.4"
+            };
+
+            if (fillBtn) {
+                fillBtn.addEventListener("click", function () {
+                    Object.entries(exampleValues).forEach(function ([fieldId, value]) {
+                        const input = document.getElementById(fieldId);
+                        if (input) {
+                            input.value = value;
+                            input.removeAttribute("aria-invalid");
+                            const group = input.closest(".form-group");
+                            if (group) {
+                                group.classList.remove("has-error");
+                            }
+                        }
+                    });
+                    const errBox = document.getElementById("validation-errors");
+                    if (errBox) {
+                        errBox.style.display = "none";
+                    }
+                });
+            }
+
+            if (resetBtn && form) {
+                resetBtn.addEventListener("click", function () {
+                    const inputs = form.querySelectorAll("input[type='number']");
+                    inputs.forEach(function (input) {
+                        input.value = "";
+                        input.removeAttribute("aria-invalid");
+                        const group = input.closest(".form-group");
+                        if (group) {
+                            group.classList.remove("has-error");
+                        }
+                    });
+                    const errBox = document.getElementById("validation-errors");
+                    if (errBox) {
+                        errBox.style.display = "none";
+                    }
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

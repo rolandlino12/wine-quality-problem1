@@ -1,0 +1,34 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Git metadata
+.git/
+.gitignore
+
+# Python caches and artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Notebooks, training script, raw dataset, and dev dependencies
+*.ipynb
+.ipynb_checkpoints/
+train_model.py
+winequality-red.csv
+requirements-dev.txt
+
+# Tests, documentation, screenshots, and local secrets
+tests/
+documentation/
+README.md
+*.png
+*.jpg
+*.jpeg
+.env
+.env.*
+.DS_Store

@@ -1,0 +1,175 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.03kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13.18-slim
+#2 ...
+
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.13.18-slim
+#2 DONE 2.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 493B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 30.46kB done
+#5 DONE 0.0s
+
+#6 [1/9] FROM docker.io/library/python:3.13.18-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+#6 resolve docker.io/library/python:3.13.18-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f done
+#6 sha256:1b282ffb122b6cbb84546919431911961982d0f3feaee2b20ca3a7eed024d61b 0B / 249B 0.2s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 0B / 30.28MB 0.2s
+#6 sha256:1b282ffb122b6cbb84546919431911961982d0f3feaee2b20ca3a7eed024d61b 249B / 249B 0.2s done
+#6 sha256:6a1be8c87e21d2f5fe5a5b6f5da6ca06294f62e02255f1c9c219d81a287e309b 0B / 1.23MB 0.2s
+#6 sha256:0c2e7a4bd16813f055825a8a283a08a1596dda817f9c7e68e94170710d489aff 0B / 11.86MB 0.3s
+#6 sha256:0c2e7a4bd16813f055825a8a283a08a1596dda817f9c7e68e94170710d489aff 1.05MB / 11.86MB 1.2s
+#6 sha256:0c2e7a4bd16813f055825a8a283a08a1596dda817f9c7e68e94170710d489aff 2.10MB / 11.86MB 1.7s
+#6 sha256:6a1be8c87e21d2f5fe5a5b6f5da6ca06294f62e02255f1c9c219d81a287e309b 1.23MB / 1.23MB 1.8s done
+#6 sha256:0c2e7a4bd16813f055825a8a283a08a1596dda817f9c7e68e94170710d489aff 3.15MB / 11.86MB 2.1s
+#6 sha256:0c2e7a4bd16813f055825a8a283a08a1596dda817f9c7e68e94170710d489aff 4.19MB / 11.86MB 2.4s
+#6 sha256:0c2e7a4bd16813f055825a8a283a08a1596dda817f9c7e68e94170710d489aff 5.24MB / 11.86MB 2.7s
+#6 sha256:0c2e7a4bd16813f055825a8a283a08a1596dda817f9c7e68e94170710d489aff 6.29MB / 11.86MB 3.0s
+#6 sha256:0c2e7a4bd16813f055825a8a283a08a1596dda817f9c7e68e94170710d489aff 7.34MB / 11.86MB 3.3s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 2.10MB / 30.28MB 3.3s
+#6 sha256:0c2e7a4bd16813f055825a8a283a08a1596dda817f9c7e68e94170710d489aff 8.39MB / 11.86MB 3.5s
+#6 sha256:0c2e7a4bd16813f055825a8a283a08a1596dda817f9c7e68e94170710d489aff 9.44MB / 11.86MB 3.8s
+#6 sha256:0c2e7a4bd16813f055825a8a283a08a1596dda817f9c7e68e94170710d489aff 10.49MB / 11.86MB 3.9s
+#6 sha256:0c2e7a4bd16813f055825a8a283a08a1596dda817f9c7e68e94170710d489aff 11.86MB / 11.86MB 4.2s done
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 4.19MB / 30.28MB 4.8s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 6.29MB / 30.28MB 5.7s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 8.39MB / 30.28MB 6.6s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 10.49MB / 30.28MB 7.1s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 12.58MB / 30.28MB 7.5s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 14.68MB / 30.28MB 8.0s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 16.78MB / 30.28MB 8.4s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 18.87MB / 30.28MB 9.0s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 20.97MB / 30.28MB 9.3s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 23.07MB / 30.28MB 9.8s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 25.17MB / 30.28MB 10.2s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 27.26MB / 30.28MB 10.5s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 29.36MB / 30.28MB 10.8s
+#6 sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 30.28MB / 30.28MB 11.0s done
+#6 extracting sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed
+#6 extracting sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed 0.5s done
+#6 DONE 11.5s
+
+#6 [1/9] FROM docker.io/library/python:3.13.18-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+#6 extracting sha256:6a1be8c87e21d2f5fe5a5b6f5da6ca06294f62e02255f1c9c219d81a287e309b 0.0s done
+#6 extracting sha256:0c2e7a4bd16813f055825a8a283a08a1596dda817f9c7e68e94170710d489aff
+#6 extracting sha256:0c2e7a4bd16813f055825a8a283a08a1596dda817f9c7e68e94170710d489aff 0.2s done
+#6 DONE 11.7s
+
+#6 [1/9] FROM docker.io/library/python:3.13.18-slim@sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+#6 extracting sha256:1b282ffb122b6cbb84546919431911961982d0f3feaee2b20ca3a7eed024d61b done
+#6 DONE 11.7s
+
+#7 [2/9] WORKDIR /app
+#7 DONE 0.2s
+
+#8 [3/9] RUN adduser --disabled-password --gecos "" appuser
+#8 0.185 usermod: no changes
+#8 DONE 0.2s
+
+#9 [4/9] COPY requirements.txt .
+#9 DONE 0.0s
+
+#10 [5/9] RUN pip install --no-cache-dir -r requirements.txt
+#10 1.163 Collecting Flask==3.1.2 (from -r requirements.txt (line 1))
+#10 1.392   Downloading flask-3.1.2-py3-none-any.whl.metadata (3.2 kB)
+#10 1.457 Collecting gunicorn==23.0.0 (from -r requirements.txt (line 2))
+#10 1.514   Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+#10 1.775 Collecting scikit-learn==1.6.1 (from -r requirements.txt (line 3))
+#10 1.867   Downloading scikit_learn-1.6.1-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl.metadata (18 kB)
+#10 2.243 Collecting numpy==2.4.6 (from -r requirements.txt (line 4))
+#10 2.291   Downloading numpy-2.4.6-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (6.6 kB)
+#10 2.515 Collecting pandas==2.2.3 (from -r requirements.txt (line 5))
+#10 2.550   Downloading pandas-2.2.3-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (89 kB)
+#10 2.739 Collecting blinker>=1.9.0 (from Flask==3.1.2->-r requirements.txt (line 1))
+#10 2.772   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#10 2.828 Collecting click>=8.1.3 (from Flask==3.1.2->-r requirements.txt (line 1))
+#10 2.904   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#10 2.961 Collecting itsdangerous>=2.2.0 (from Flask==3.1.2->-r requirements.txt (line 1))
+#10 3.005   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#10 3.111 Collecting jinja2>=3.1.2 (from Flask==3.1.2->-r requirements.txt (line 1))
+#10 3.146   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#10 3.258 Collecting markupsafe>=2.1.1 (from Flask==3.1.2->-r requirements.txt (line 1))
+#10 3.309   Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl.metadata (2.7 kB)
+#10 3.392 Collecting werkzeug>=3.1.0 (from Flask==3.1.2->-r requirements.txt (line 1))
+#10 3.435   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#10 3.500 Collecting packaging (from gunicorn==23.0.0->-r requirements.txt (line 2))
+#10 3.537   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#10 3.748 Collecting scipy>=1.6.0 (from scikit-learn==1.6.1->-r requirements.txt (line 3))
+#10 3.795   Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (62 kB)
+#10 3.880 Collecting joblib>=1.2.0 (from scikit-learn==1.6.1->-r requirements.txt (line 3))
+#10 3.922   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+#10 3.988 Collecting threadpoolctl>=3.1.0 (from scikit-learn==1.6.1->-r requirements.txt (line 3))
+#10 4.033   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#10 4.131 Collecting python-dateutil>=2.8.2 (from pandas==2.2.3->-r requirements.txt (line 5))
+#10 4.182   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#10 4.276 Collecting pytz>=2020.1 (from pandas==2.2.3->-r requirements.txt (line 5))
+#10 4.307   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+#10 4.382 Collecting tzdata>=2022.7 (from pandas==2.2.3->-r requirements.txt (line 5))
+#10 4.433   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#10 4.514 Collecting cloudpickle>=3.0 (from joblib>=1.2.0->scikit-learn==1.6.1->-r requirements.txt (line 3))
+#10 4.556   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+#10 4.614 Downloading flask-3.1.2-py3-none-any.whl (103 kB)
+#10 4.699 Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+#10 4.755 Downloading scikit_learn-1.6.1-cp313-cp313-manylinux_2_17_aarch64.manylinux2014_aarch64.whl (12.2 MB)
+#10 8.218    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.2/12.2 MB 3.5 MB/s  0:00:03
+#10 8.255 Downloading numpy-2.4.6-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (15.7 MB)
+#10 10.70    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 6.4 MB/s  0:00:02
+#10 10.76 Downloading pandas-2.2.3-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (15.2 MB)
+#10 13.36    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.2/15.2 MB 5.8 MB/s  0:00:02
+#10 13.41 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#10 13.45 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#10 13.51 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#10 13.56 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#10 13.64 Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#10 13.75 Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#10 13.81 Downloading markupsafe-3.0.4-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl (24 kB)
+#10 13.85 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#10 13.90 Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#10 14.21 Downloading scipy-1.18.1-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (34.0 MB)
+#10 19.57    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.0/34.0 MB 6.4 MB/s  0:00:05
+#10 19.63 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#10 19.74 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#10 19.83 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+#10 19.96 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#10 20.18 Installing collected packages: pytz, tzdata, threadpoolctl, packaging, numpy, markupsafe, itsdangerous, cloudpickle, click, blinker, werkzeug, scipy, python-dateutil, joblib, jinja2, gunicorn, scikit-learn, pandas, Flask
+#10 28.00 
+#10 28.01 Successfully installed Flask-3.1.2 blinker-1.9.0 click-8.5.1 cloudpickle-3.1.3 gunicorn-23.0.0 itsdangerous-2.2.0 jinja2-3.1.6 joblib-1.6.0 markupsafe-3.0.4 numpy-2.4.6 packaging-26.4 pandas-2.2.3 python-dateutil-4.0.0 pytz-2026.6 scikit-learn-1.6.1 scipy-1.18.1 threadpoolctl-3.8.0 tzdata-2026.6 werkzeug-3.1.9
+#10 28.01 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#10 28.01 
+#10 28.01 [notice] A new release of pip is available: 26.2.2 -> 26.3.1
+#10 28.01 [notice] To update, run: pip install --upgrade pip
+#10 DONE 29.9s
+
+#11 [6/9] COPY app.py model.pkl ./
+#11 DONE 0.1s
+
+#12 [7/9] COPY templates ./templates
+#12 DONE 0.0s
+
+#13 [8/9] COPY static ./static
+#13 DONE 0.0s
+
+#14 [9/9] RUN chown -R appuser:appuser /app
+#14 DONE 0.2s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 7.1s done
+#15 exporting manifest sha256:4e1458d949d7aaae772f543f7cd0f4717eac06568964ff04c22a66a2ac71aa7e done
+#15 exporting config sha256:87ad967cc5b298aac813677637a66231f24854607b8b3f950d88c0683a28eb98 done
+#15 exporting attestation manifest sha256:aa6db8047d77d4a4359d0dc90734554721d5dea51128f2fa3505af24944c3513 0.0s done
+#15 exporting manifest list sha256:5de1e02a8e261c0360bc253f3339b602a80a930c4878662cfa171649e76dbcdf 0.0s done
+#15 naming to docker.io/library/wine-quality-predictor:latest done
+#15 unpacking to docker.io/library/wine-quality-predictor:latest
+#15 unpacking to docker.io/library/wine-quality-predictor:latest 1.9s done
+#15 DONE 9.1s

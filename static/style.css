@@ -1,0 +1,413 @@
+/* Wine Quality Predictor — Burgundy, Cream & White Palette */
+
+:root {
+    --burgundy-dark: #4a0e1c;
+    --burgundy: #72182b;
+    --burgundy-light: #96263d;
+    --cream-bg: #faf6f0;
+    --cream-accent: #f3eadc;
+    --white: #ffffff;
+    --text-dark: #2c1c20;
+    --text-muted: #6b575c;
+    --border-color: #e4d8cb;
+    --error-bg: #fdf2f2;
+    --error-border: #d9534f;
+    --error-text: #9b1c1c;
+    --shadow-sm: 0 2px 8px rgba(74, 14, 28, 0.06);
+    --shadow-md: 0 8px 24px rgba(74, 14, 28, 0.10);
+    --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--cream-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* Header / Hero */
+.hero {
+    background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy) 65%, var(--burgundy-light) 100%);
+    color: var(--white);
+    padding: 2.5rem 0 2.25rem;
+    box-shadow: var(--shadow-md);
+}
+
+.hero-content {
+    text-align: center;
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: rgba(250, 246, 240, 0.16);
+    color: var(--cream-accent);
+    border: 1px solid rgba(250, 246, 240, 0.3);
+    border-radius: 999px;
+    padding: 0.25rem 0.9rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.subtitle {
+    margin: 0.45rem 0 0;
+    font-size: 1.08rem;
+    color: var(--cream-accent);
+    font-weight: 400;
+}
+
+/* Main Layout */
+.main-layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr);
+    gap: 1.5rem;
+    padding-top: 2rem;
+    padding-bottom: 2.5rem;
+    align-items: start;
+}
+
+.side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Cards */
+.card {
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.card h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.25rem;
+    color: var(--burgundy-dark);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.35rem;
+    flex-wrap: wrap;
+}
+
+.card-description {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+/* Form Grid */
+.fields-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 1.25rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.35rem;
+}
+
+.label-unit {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.62rem 0.78rem;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    background-color: var(--white);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--burgundy);
+    box-shadow: 0 0 0 3px rgba(114, 24, 43, 0.14);
+}
+
+.form-group.has-error input {
+    border-color: var(--error-border);
+    background-color: var(--error-bg);
+}
+
+.field-hint {
+    margin-top: 0.25rem;
+    font-size: 0.77rem;
+    color: var(--text-muted);
+}
+
+.field-error-text {
+    color: var(--error-text);
+    font-weight: 500;
+}
+
+/* Buttons */
+.form-actions {
+    display: flex;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--cream-accent);
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.35rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background-color: var(--burgundy);
+    color: var(--white);
+    flex: 1;
+    min-width: 190px;
+}
+
+.btn-primary:hover {
+    background-color: var(--burgundy-dark);
+}
+
+.btn-secondary {
+    background-color: var(--cream-accent);
+    color: var(--burgundy-dark);
+    border-color: var(--border-color);
+}
+
+.btn-secondary:hover {
+    background-color: #eadcc8;
+}
+
+.btn-outline {
+    background-color: var(--white);
+    color: var(--burgundy);
+    border-color: var(--burgundy);
+    padding: 0.5rem 1rem;
+    font-size: 0.86rem;
+    white-space: nowrap;
+}
+
+.btn-outline:hover {
+    background-color: var(--burgundy);
+    color: var(--white);
+}
+
+/* Validation Alert */
+.alert {
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+}
+
+.alert-error {
+    background-color: var(--error-bg);
+    border: 1px solid #f5c2c7;
+    color: var(--error-text);
+}
+
+.alert-error h3 {
+    margin: 0 0 0.4rem;
+    font-size: 0.95rem;
+}
+
+.alert-error ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+/* Result Card */
+.result-card {
+    background: linear-gradient(180deg, var(--white) 0%, #fcf9f4 100%);
+    text-align: center;
+}
+
+.result-display {
+    padding-top: 0.6rem;
+}
+
+.score-circle {
+    width: 138px;
+    height: 138px;
+    margin: 0.5rem auto 0.9rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy));
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(114, 24, 43, 0.25);
+}
+
+.score-value {
+    font-size: 2.35rem;
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+.score-scale {
+    font-size: 0.9rem;
+    color: var(--cream-accent);
+    margin-top: 0.15rem;
+}
+
+.quality-badge {
+    display: inline-block;
+    margin: 0.25rem 0 1rem;
+    padding: 0.28rem 0.9rem;
+    border-radius: 999px;
+    background-color: var(--cream-accent);
+    color: var(--burgundy-dark);
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.score-meter {
+    width: 100%;
+    height: 10px;
+    background-color: var(--cream-accent);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.score-meter-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--burgundy-light), var(--burgundy-dark));
+    border-radius: 999px;
+}
+
+.score-meter-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+}
+
+.raw-note {
+    margin: 0.9rem 0 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.result-placeholder {
+    padding: 1.5rem 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.wine-icon {
+    font-size: 2.4rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Info Card */
+.info-card p {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Footer */
+.site-footer {
+    background-color: var(--burgundy-dark);
+    color: var(--cream-accent);
+    text-align: center;
+    padding: 1.15rem 0;
+    font-size: 0.88rem;
+    margin-top: auto;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.site-footer strong {
+    color: var(--white);
+}
+
+/* Responsive Design */
+@media (max-width: 860px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 580px) {
+    .fields-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 1.25rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+}

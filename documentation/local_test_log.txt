@@ -1,0 +1,112 @@
+========================================================================
+WINE QUALITY PREDICTOR — LOCAL VERIFICATION & TEST LOG
+Date: 2026-12-27
+Project Path: /Users/lino/.gemini/antigravity/scratch/wine-quality-problem1
+========================================================================
+
+1. ENVIRONMENT & DEPENDENCY VERSIONS
+------------------------------------------------------------------------
+Virtual Environment: .venv (Python 3.13.18)
+Installed packages (exact versions):
+  - flask==3.1.2
+  - gunicorn==23.0.0
+  - scikit-learn==1.6.1
+  - numpy==2.4.6
+  - pandas==2.2.3
+  - scipy==1.18.1
+  - joblib==1.6.0
+  - threadpoolctl==3.8.0
+  - werkzeug==3.1.9
+  - jinja2==3.1.6
+  - pytest==8.3.5
+
+2. MODEL INTEGRITY & DIRECT INFERENCE CHECK
+------------------------------------------------------------------------
+SHA-256 of model.pkl (before train_model.py):
+  57e8987636de462647261f3cd5a41b9fadfe1686f2d38bb062589f2283617e6e  model.pkl
+
+Model load result:
+  - Model class: LinearRegression
+  - Pickle / scikit-learn warnings: None
+  - Features (11, exact order):
+    ['fixed acidity', 'volatile acidity', 'citric acid', 'residual sugar',
+     'chlorides', 'free sulfur dioxide', 'total sulfur dioxide', 'density',
+     'pH', 'sulphates', 'alcohol']
+  - Intercept: 14.355105195761777
+  - Example wine direct prediction: 5.048345 (formatted: 5.05/10)
+
+3. REPRODUCIBLE TRAINING SCRIPT (train_model.py)
+------------------------------------------------------------------------
+Command: .venv/bin/python train_model.py
+Output:
+  Dataset shape: (1599, 12)
+  Training samples: 1279 | Testing samples: 320
+  ---------------------------------------------
+  Linear Regression Model Performance
+  ---------------------------------------------
+  MAE  (Mean Absolute Error):      0.5035
+  MSE  (Mean Squared Error):       0.3900
+  RMSE (Root Mean Squared Error):  0.6245
+  R²   (Coefficient of Determ.):   0.4032
+  ---------------------------------------------
+  Existing model preserved at '/Users/lino/.gemini/antigravity/scratch/wine-quality-problem1/model.pkl'. Pass --overwrite-model to replace it.
+
+SHA-256 of model.pkl (after train_model.py):
+  57e8987636de462647261f3cd5a41b9fadfe1686f2d38bb062589f2283617e6e  model.pkl
+  (Verified identical — original model.pkl was NOT overwritten.)
+
+4. AUTOMATED TEST SUITE (pytest)
+------------------------------------------------------------------------
+Command: .venv/bin/pytest -v
+Output:
+  platform darwin -- Python 3.13.18, pytest-8.3.5, pluggy-1.7.0
+  configfile: pytest.ini
+  testpaths: tests
+  collected 14 items
+
+  tests/test_app.py::test_homepage_returns_200 PASSED                      [  7%]
+  tests/test_app.py::test_health_endpoint_returns_200 PASSED               [ 14%]
+  tests/test_app.py::test_saved_model_loads_successfully PASSED            [ 21%]
+  tests/test_app.py::test_valid_wine_input_produces_prediction_form PASSED [ 28%]
+  tests/test_app.py::test_valid_wine_input_produces_prediction_json PASSED [ 35%]
+  tests/test_app.py::test_application_prediction_matches_direct_model_inference PASSED [ 42%]
+  tests/test_app.py::test_missing_input_is_rejected PASSED                 [ 50%]
+  tests/test_app.py::test_invalid_numerical_input_is_rejected PASSED       [ 57%]
+  tests/test_app.py::test_non_finite_input_is_rejected[nan] PASSED         [ 64%]
+  tests/test_app.py::test_non_finite_input_is_rejected[NaN] PASSED         [ 71%]
+  tests/test_app.py::test_non_finite_input_is_rejected[inf] PASSED         [ 78%]
+  tests/test_app.py::test_non_finite_input_is_rejected[-inf] PASSED        [ 85%]
+  tests/test_app.py::test_non_finite_input_is_rejected[Infinity] PASSED    [ 92%]
+  tests/test_app.py::test_extreme_prediction_is_constrained_while_preserving_raw PASSED [100%]
+
+  14 passed in 1.20s
+
+5. LIVE LOCAL SERVER VERIFICATION (Gunicorn on 127.0.0.1:8000)
+------------------------------------------------------------------------
+Command: .venv/bin/gunicorn --bind 127.0.0.1:8000 --workers 1 app:app
+
+GET /
+  HTTP 200
+
+GET /health
+  HTTP 200
+  {"expected_features":11,"model_loaded":true,"model_type":"LinearRegression","status":"healthy"}
+
+POST /predict (JSON — Example Wine)
+  HTTP 200
+  {"features":{"alcohol":9.4,"chlorides":0.076,"citric acid":0.0,"density":0.9978,"fixed acidity":7.4,"free sulfur dioxide":11.0,"pH":3.51,"residual sugar":1.9,"sulphates":0.56,"total sulfur dioxide":34.0,"volatile acidity":0.7},"formatted_prediction":"5.05","predicted_quality":5.05,"quality_label":"Average Quality","raw_prediction":5.0483449478604285,"status":"success","was_constrained":false}
+
+POST /predict (HTML Form — Example Wine)
+  HTTP 200
+  Rendered score-value: 5.05
+  Rendered quality-badge: Average Quality
+
+6. DOCKER VERIFICATION
+------------------------------------------------------------------------
+Status: PASSED (Docker Desktop 29.10.2, linux/aarch64)
+Image:  wine-quality-predictor:latest (ID: 5de1e02a8e26, 706MB disk / 152MB compressed)
+Base:   python:3.13.18-slim (exact match to training Python version)
+Container: wine-quality-predictor (5c60e5b4e104), running as non-root appuser on port 8000
+Endpoints: GET / (200), GET /health (200), POST /predict valid (200 -> 5.05),
+           POST /predict missing/non-numeric/non-finite (400)
+Full logs: documentation/docker_build_log.txt & documentation/docker_test_log.txt
